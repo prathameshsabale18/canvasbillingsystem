@@ -41,6 +41,120 @@ body {
   padding-top: 60px;
 }
 
+/* Keep flex and grid children from forcing the workspace wider than its viewport. */
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.main-content,
+.main-content > *,
+.workspace-sidebar + main,
+.canvas-dashboard-main,
+.ops-main {
+  min-width: 0;
+}
+
+.workspace-sidebar {
+  flex: 0 0 240px;
+}
+
+@media (max-width: 900px) {
+  .workspace-sidebar {
+    width: 100% !important;
+    min-height: auto !important;
+    flex: 0 0 auto;
+    padding: 10px 12px !important;
+    border-right: 0 !important;
+    border-bottom: 1px solid #e5eaf0;
+  }
+
+  .workspace-sidebar > div:first-child,
+  .workspace-sidebar > div:nth-child(2),
+  .workspace-sidebar > div:last-child {
+    display: none !important;
+  }
+
+  .workspace-sidebar-nav {
+    display: flex !important;
+    gap: 6px !important;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .workspace-sidebar-nav button {
+    width: auto !important;
+    min-height: 42px;
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .canvas-dashboard-shell,
+  .ops-shell,
+  .dashboard-shell,
+  .app-wrapper > main > div {
+    flex-direction: column;
+  }
+
+  .canvas-dashboard-surface {
+    padding: 24px 22px 36px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    height: auto;
+    min-height: 60px;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .navbar-title { font-size: 14px; }
+  .navbar-subtitle { display: none; }
+  .navbar > div:last-child { gap: 6px !important; }
+  .navbar > div:last-child .btn { padding: 7px 9px !important; }
+  .navbar > div:last-child .btn span { font-size: 11px; }
+
+  .canvas-dashboard-surface {
+    padding: 20px 14px 30px !important;
+  }
+
+  .dashboard-header,
+  .ops-header,
+  .client-focus-head,
+  .operations-panel-head {
+    flex-wrap: wrap;
+  }
+
+  .action-bar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .action-bar-info {
+    flex-wrap: wrap;
+    gap: 8px !important;
+  }
+
+  .items-table-wrap,
+  .items-table-container {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .items-table { min-width: 620px; }
+}
+
 @media (max-width: 760px) {
   .dashboard-shell {
     width: 100% !important;

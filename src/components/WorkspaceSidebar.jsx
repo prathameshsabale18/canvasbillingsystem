@@ -11,7 +11,7 @@ export default function WorkspaceSidebar({ activeView, onNavigate }) {
   ];
 
   return (
-    <aside style={{ width: '240px', minHeight: '100%', background: '#fbfbfc', borderRight: '1px solid #e5eaf0', padding: '30px 18px', flexShrink: 0, boxSizing: 'border-box' }}>
+    <aside className="workspace-sidebar" style={{ width: '240px', minHeight: '100%', background: '#fbfbfc', borderRight: '1px solid #e5eaf0', padding: '30px 18px', flexShrink: 0, boxSizing: 'border-box' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '42px', padding: '0 8px' }}>
         <div style={{ width: '42px', height: '34px', display: 'grid', placeItems: 'center', flexShrink: 0, overflow: 'hidden' }}>
           <img src="/logo.svg" alt="Canvas Creation logo" style={{ width: '42px', height: '34px', objectFit: 'contain', transform: 'scale(2.35)' }} />
@@ -22,7 +22,7 @@ export default function WorkspaceSidebar({ activeView, onNavigate }) {
         </div>
       </div>
       <div style={{ fontSize: '11px', fontWeight: 700, color: '#a0a8b6', letterSpacing: '.08em', margin: '0 8px 10px' }}>WORKSPACE</div>
-      <nav style={{ display: 'grid', gap: '5px' }}>
+      <nav className="workspace-sidebar-nav" style={{ display: 'grid', gap: '5px' }}>
         {items.map(({ id, label, icon: Icon }) => {
           const active = activeView === id;
           return (
